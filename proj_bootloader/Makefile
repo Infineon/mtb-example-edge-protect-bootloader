@@ -113,9 +113,19 @@ LDFLAGS+=
 # Additional / custom libraries to link in to the application.
 LDLIBS+=
 
+EPB_GENERATED_DIR:=../bsps/TARGET_$(TARGET)/config/GeneratedSource
+
+# The templates also ship these generated files; when a template copy makes them newer than the
+# configurator's list of generated files, ModusToolbox 3.9 reports them as modified and aborts code generation.
+EPB_TEMPLATE_GENERATED_FILES:=feature_config.mk mcuboot_config.h memorymap.c memorymap.h
+EPB_GENERATED_LIST:=.hardware-config-server.generated-files
+ifneq ($(wildcard $(EPB_GENERATED_DIR)/$(EPB_GENERATED_LIST)),)
+$(shell cd $(EPB_GENERATED_DIR) && for f in $(EPB_TEMPLATE_GENERATED_FILES); do if [ -f $$f ] && [ $$f -nt $(EPB_GENERATED_LIST) ]; then touch -r $(EPB_GENERATED_LIST) $$f; fi; done)
+endif
+
 # Include personality-generated feature_config.mk early so that USE_MLDSA87
 # and other variables are available before the ML-DSA block below.
--include ../bsps/TARGET_$(TARGET)/config/GeneratedSource/feature_config.mk
+-include $(EPB_GENERATED_DIR)/feature_config.mk
 
 ################################################################################
 # ML-DSA-87 (Post-Quantum Cryptography) support via se-rt-services-utils PQC
@@ -288,7 +298,7 @@ else ifeq ($(TOOLCHAIN),ARM)
     DEFINES+= NSC_END_ADDRESS=0x100
     DEFINES+= NSC_SIZE=0x100
     # Suppress linker warnings (unused sections in the linker script)
-    LDFLAGS+=--diag_suppress=L6314W,L6329W,L6244E
+    LDFLAGS+=--diag_suppress=L6314W,L6329W,L6244E,L6848E
 else ifeq ($(TOOLCHAIN),IAR)
     LINKER_SCRIPT_EXT:=icf
     # Enable variable length arrays

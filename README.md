@@ -205,6 +205,8 @@ edgeprotecttools create-key --key-type ML-DSA-87 --output keys/ml_dsa_87_key_pri
 
    > **Note:** When an ML-DSA algorithm is selected, an additional "Image hash algorithm" option becomes available. Choose SHA-384 for ML-DSA-65 or SHA-512 for ML-DSA-87 for recommended security levels per CNSA 2.0.
 
+   > **Note:** The "ML-DSA signature mode" option selects *Pure ML-DSA* (default) or *HashML-DSA* (FIPS 204). The bootloader accepts only images signed in the selected mode. Pure ML-DSA signing requires Edge Protect Tools 3.0.0 or later. Edge Protect Tools 3.0.0 signs in Pure mode by default, so add `--ml-dsa-mode hash-ml-dsa` when signing manually for a HashML-DSA bootloader.
+
     **Figure 9. Select signature algorithm**
 
    ![](images/epb_signature_algo.png)
@@ -330,6 +332,7 @@ Document title: *CE235379* – *PSOC&trade; Edge MCU: Edge Protect Bootloader*
  2.6.0   | Added ML-DSA-65 and ML-DSA-44 post-quantum signature support <br> Configurable image hash algorithm (SHA-256/384/512) for ML-DSA pre-hash via Device Configurator
  2.6.1   | ECO configurations update for KIT_PSE84_HMI
  2.7.0   | Added KIT_PSE846_EVAL_EPC2 kit support
+ 2.8.0   | Added Pure ML-DSA (FIPS 204) signature mode, the default for ML-DSA
 <br>
 
 
